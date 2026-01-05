@@ -13,7 +13,9 @@ data class Purchase(
     val method: String = "",
     val orderId: String = "",
     val transactionId: String = "",
-    val bookCover: String = ""
+    val bookCover: String = "",
+    val author: String = "",
+    val pdfUrl: String = ""
 ) : Parcelable
 
 

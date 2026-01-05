@@ -32,6 +32,8 @@ class PaymentActivity : AppCompatActivity() {
     private var bookTitle = ""
     private var bookPrice = 0.0
     private var bookCover: String? = null
+    private var bookAuthor: String = ""
+    private var bookPdfUrl: String = ""
     private var currentOrderId: String? = null
 
     // ===== GANTI DENGAN URL NGROK ANDA =====
@@ -47,6 +49,8 @@ class PaymentActivity : AppCompatActivity() {
         bookTitle = intent.getStringExtra("BOOK_TITLE") ?: ""
         bookPrice = intent.getDoubleExtra("BOOK_PRICE", 0.0)
         bookCover = intent.getStringExtra("BOOK_COVER")
+        bookAuthor = intent.getStringExtra("BOOK_AUTHOR") ?: ""
+        bookPdfUrl = intent.getStringExtra("BOOK_PDF_URL") ?: ""
 
         // ===== Set UI =====
         binding.tvTitle.text = bookTitle
@@ -179,6 +183,9 @@ class PaymentActivity : AppCompatActivity() {
         orderData["method"] = "Midtrans" // Langsung Midtrans, tidak ada pilihan
         orderData["snap_token"] = snapToken
         orderData["redirect_url"] = redirectUrl
+        
+        // Opsional: save author/pdfUrl here too if needed for order history consistency
+        orderData["author"] = bookAuthor
 
         db.setValue(orderData)
             .addOnSuccessListener {
@@ -208,6 +215,8 @@ class PaymentActivity : AppCompatActivity() {
         purchaseData["orderId"] = currentOrderId ?: ""
         purchaseData["transactionId"] = ""
         purchaseData["bookCover"] = bookCover ?: ""
+        purchaseData["author"] = bookAuthor
+        purchaseData["pdfUrl"] = bookPdfUrl
 
         purchaseDb.setValue(purchaseData)
             .addOnSuccessListener {

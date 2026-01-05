@@ -18,6 +18,8 @@ class BuyActivity : AppCompatActivity() {
     private var bookTitle: String = ""
     private var bookPrice: Double = 0.0
     private var bookCover: String? = null
+    private var bookAuthor: String = ""
+    private var bookPdfUrl: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,6 +31,8 @@ class BuyActivity : AppCompatActivity() {
         bookTitle = intent.getStringExtra("BOOK_TITLE") ?: ""
         bookPrice = intent.getDoubleExtra("BOOK_PRICE", 0.0)
         bookCover = intent.getStringExtra("BOOK_COVER")
+        bookAuthor = intent.getStringExtra("BOOK_AUTHOR") ?: ""
+        bookPdfUrl = intent.getStringExtra("BOOK_PDF_URL") ?: ""
 
         // ===== Set UI =====
         binding.tvTitle.text = bookTitle
@@ -50,6 +54,8 @@ class BuyActivity : AppCompatActivity() {
             intent.putExtra("BOOK_TITLE", bookTitle)
             intent.putExtra("BOOK_PRICE", bookPrice)
             intent.putExtra("BOOK_COVER", bookCover)
+            intent.putExtra("BOOK_AUTHOR", bookAuthor)
+            intent.putExtra("BOOK_PDF_URL", bookPdfUrl)
             startActivity(intent)
         }
 

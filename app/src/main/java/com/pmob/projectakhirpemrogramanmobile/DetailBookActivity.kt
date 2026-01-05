@@ -133,8 +133,12 @@ class DetailBookActivity : AppCompatActivity() {
         btnBuy.setOnClickListener {
             Intent(this@DetailBookActivity, BuyActivity::class.java).apply {
                 putExtra("BOOK_TITLE", title)
-                putExtra("BOOK_PRICE", priceIdr) // ✅ INI WAJIB
+                putExtra("BOOK_PRICE", priceIdr)
                 putExtra("BOOK_COVER", coverUrl)
+                putExtra("BOOK_AUTHOR", author)
+                // PDF URL - menggunakan sample PDF untuk demo
+                // Dalam implementasi nyata, URL ini berasal dari API/database
+                putExtra("BOOK_PDF_URL", "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf")
                 startActivity(this)
             }
         }

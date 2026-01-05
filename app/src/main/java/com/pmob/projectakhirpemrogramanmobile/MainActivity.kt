@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.midtrans.sdk.uikit.SdkUIFlowBuilder
 import com.pmob.projectakhirpemrogramanmobile.databinding.ActivityMainBinding
+import com.pmob.projectakhirpemrogramanmobile.ui.library.LibraryFragment
 
 class MainActivity : AppCompatActivity() {
 
@@ -34,7 +35,8 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_search -> {
-                    loadFragment(HomeFragment())
+                    // Koleksi tab - load LibraryFragment
+                    loadFragment(LibraryFragment())
                     true
                 }
                 R.id.nav_profile -> {
@@ -56,4 +58,10 @@ class MainActivity : AppCompatActivity() {
             .replace(R.id.fragmentContainer, fragment)
             .commit()
     }
+
+    // Method untuk navigasi ke Home dari fragment lain
+    fun navigateToHome() {
+        binding.bottomNav.selectedItemId = R.id.nav_home
+    }
 }
+
